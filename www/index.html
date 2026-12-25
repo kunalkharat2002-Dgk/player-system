@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914">
+  <title>PLAYER SYSTEM</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">SYSTEM ONLINE</p>
+        <h1>PLAYER SYSTEM</h1>
+      </div>
+      <span class="status">● ACTIVE</span>
+    </header>
+
+    <section class="panel identity">
+      <div class="avatar">⚔</div>
+      <div class="identity-info">
+        <p class="eyebrow">PLAYER IDENTITY</p>
+        <h2 id="playerName">PLAYER</h2>
+        <div class="name-edit">
+          <input id="nameInput" maxlength="18" placeholder="Enter player name">
+          <button id="saveName">SAVE</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel level-panel">
+      <div class="level-heading">
+        <div><p class="eyebrow">CURRENT RANK</p><h2 id="rank">E-RANK</h2></div>
+        <div class="level-number">LVL <strong id="level">01</strong></div>
+      </div>
+      <div class="xp-row"><span>EXPERIENCE</span><span id="xpText">0 / 1000 XP</span></div>
+      <div class="progress-track"><div id="xpBar"></div></div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">PLAYER ATTRIBUTES</p>
+      <div class="attributes">
+        <div><span>STR</span><strong>10</strong></div>
+        <div><span>AGI</span><strong>10</strong></div>
+        <div><span>VIT</span><strong>10</strong></div>
+        <div><span>INT</span><strong>10</strong></div>
+      </div>
+      <p class="hint">Attributes are placeholders in this beta build.</p>
+    </section>
+
+    <section class="panel quests-panel">
+      <div class="section-heading"><div><p class="eyebrow">DAILY MISSION</p><h2>QUEST LIST</h2></div><span class="quest-count" id="questCount">0 / 4</span></div>
+      <label class="quest"><input type="checkbox" class="quest-check" value="push"><span><b>Push-up training</b><small>Complete your push-up set</small></span><em>+50 XP</em></label>
+      <label class="quest"><input type="checkbox" class="quest-check" value="sit"><span><b>Sit-up training</b><small>Strengthen your core</small></span><em>+50 XP</em></label>
+      <label class="quest"><input type="checkbox" class="quest-check" value="squat"><span><b>Squat training</b><small>Complete your squat set</small></span><em>+50 XP</em></label>
+      <label class="quest"><input type="checkbox" class="quest-check" value="cardio"><span><b>Cardio session</b><small>Get your body moving</small></span><em>+50 XP</em></label>
+      <p class="hint">Complete all four quests for a daily bonus of 200 XP.</p>
+    </section>
+
+    <footer>PLAYER SYSTEM <span>V24 BETA</span></footer>
+  </main>
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
