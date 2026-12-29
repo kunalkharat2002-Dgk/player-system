@@ -1,8 +1,8 @@
 {
-  "name": "player-system",
-  "version": "29.0.0",
+  "name": "awaken",
+  "version": "30.0.0",
   "private": true,
-  "description": "PLAYER SYSTEM V29 AWAKEN fitness app",
+  "description": "AWAKEN V30 fitness and self-improvement app",
   "scripts": {
     "android:sync": "cap sync android",
     "android:build": "cd android && ./gradlew assembleDebug"
