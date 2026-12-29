@@ -2,21 +2,22 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#07111f"><title>PLAYER SYSTEM V25</title><link rel="stylesheet" href="style.css">
+<meta name="theme-color" content="#07111f"><title>PLAYER SYSTEM V26</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main class="app">
-<header class="topbar"><div><p class="eyebrow">SYSTEM ONLINE // V25</p><h1>PLAYER SYSTEM</h1></div><button id="soundToggle" class="sound">SFX ON</button></header>
+<header class="topbar"><div><p class="eyebrow">SYSTEM ONLINE // V26</p><h1>PLAYER SYSTEM</h1></div><button id="soundToggle" class="sound">SFX ON</button></header>
 <section class="hero panel"><div class="hero-top"><div><p class="eyebrow">PLAYER PROFILE</p><h2 id="playerName">HUNTER</h2><span class="rank" id="rank">E-RANK</span></div><div class="avatar">◈</div></div><div class="level-row"><strong>LEVEL <span id="level">1</span></strong><span id="xpText">0 / 1000 XP</span></div><div class="track"><i id="xpBar"></i></div><div class="hero-metrics"><div><small>STREAK</small><b id="streak">0 DAYS</b></div><div><small>WORKOUTS</small><b id="workouts">0</b></div><div><small>TODAY</small><b id="todayProgress">0 / 4</b></div></div></section>
 <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="dashboard">⌂<span>HOME</span></button><button class="tab" data-tab="training">✦<span>TRAINING</span></button><button class="tab" data-tab="stats">▥<span>STATS</span></button><button class="tab" data-tab="profile">◎<span>PROFILE</span></button></nav>
 <section class="screen active" id="screen-dashboard">
 <div class="section-head"><div><p class="eyebrow">TODAY'S OBJECTIVE</p><h2>DAILY QUESTS</h2></div><b class="counter" id="questCount">0 / 4</b></div><div id="questList" class="quest-list"></div>
 <div class="two-grid"><article class="panel mini"><small>WATER INTAKE</small><strong id="waterCount">2 / 8</strong><button id="addWater" class="secondary">+ ADD GLASS</button></article><article class="panel mini"><small>DAILY COMPLETION</small><strong id="completion">0%</strong><div class="track"><i id="completionBar"></i></div></article></div>
 <section class="panel"><div class="section-head"><div><p class="eyebrow">PLAYER STATUS</p><h2>ATTRIBUTES</h2></div><span class="muted">LIVE PROGRESS</span></div><div class="attributes"><div><b id="str">10</b><small>STR</small></div><div><b id="agi">10</b><small>AGI</small></div><div><b id="vit">10</b><small>VIT</small></div><div><b id="int">10</b><small>INT</small></div></div></section>
+<section class="panel weekly-panel"><div class="section-head"><div><p class="eyebrow">7-DAY CONSISTENCY</p><h2>WEEKLY TARGET</h2></div><span class="counter" id="weeklyCount">0 / 3</span></div><div class="weekly-setting"><label for="weeklyGoal">WORKOUTS PER WEEK</label><select id="weeklyGoal"><option value="2">2 SESSIONS</option><option value="3" selected>3 SESSIONS</option><option value="4">4 SESSIONS</option><option value="5">5 SESSIONS</option><option value="6">6 SESSIONS</option></select></div><div class="track"><i id="weeklyBar"></i></div><div id="weeklyDays" class="weekly-days"></div><p id="weeklyMessage" class="muted">Consistency beats intensity. Build a sustainable routine.</p></section>
 <div class="system-message" id="systemMessage">SYSTEM: Your training journey starts here.</div>
 </section>
 <section class="screen" id="screen-training">
-<div class="section-head"><div><p class="eyebrow">REAL-WORLD DEVELOPMENT</p><h2>TRAINING CENTER</h2></div><span class="counter">V25</span></div>
+<div class="section-head"><div><p class="eyebrow">REAL-WORLD DEVELOPMENT</p><h2>TRAINING CENTER</h2></div><span class="counter">V26</span></div>
 <div class="panel training-card"><div class="training-icon">✦</div><div class="training-info"><h3>STRENGTH TRAINING</h3><p>Push-ups · Squats · Sit-ups · Plank</p><small>Build strength and core stability</small></div><button data-start="strength">OPEN</button></div>
 <div class="panel training-card"><div class="training-icon">⌁</div><div class="training-info"><h3>CARDIO TRAINING</h3><p>Walking · Running · Cycling</p><small>Improve endurance and stamina</small></div><button data-start="cardio">OPEN</button></div>
 <div class="panel training-card"><div class="training-icon">◎</div><div class="training-info"><h3>FLEXIBILITY</h3><p>Mobility · Stretching · Recovery</p><small>Move better and recover well</small></div><button data-start="flexibility">OPEN</button></div>
@@ -33,8 +34,8 @@
 <section class="screen" id="screen-profile">
 <div class="panel profile-card"><div class="avatar large">◈</div><p class="eyebrow">PLAYER IDENTITY</p><h2 id="profileName">HUNTER</h2><label>PLAYER NAME<input id="nameInput" maxlength="20" placeholder="Enter player name"></label><button id="saveName" class="primary full">SAVE PROFILE</button></div>
 <div class="panel"><p class="eyebrow">PLAYER SUMMARY</p><div class="summary-row"><span>Current level</span><b id="profileLevel">1</b></div><div class="summary-row"><span>Total XP</span><b id="profileXp">0</b></div><div class="summary-row"><span>Completed quests</span><b id="profileQuests">0</b></div><div class="summary-row"><span>Workout sessions</span><b id="profileWorkouts">0</b></div></div>
-<div class="panel"><p class="eyebrow">DEVICE DATA</p><h2>LOCAL STORAGE</h2><p class="muted">Your profile, workout records and progress data are stored on this device.</p><b id="storageUsage" class="counter">0 KB USED</b></div>
+<div class="panel"><p class="eyebrow">DEVICE DATA</p><h2>LOCAL STORAGE</h2><p class="muted">Your profile, workout records and progress data are stored on this device.</p><b id="storageUsage" class="counter">0 KB USED</b></div><div class="panel"><p class="eyebrow">DATA SAFETY</p><h2>BACKUP & RESTORE</h2><p class="muted">Export a backup before changing phones or reinstalling. Restore only a backup created by PLAYER SYSTEM.</p><div class="backup-actions"><button id="exportBackup" class="secondary">EXPORT BACKUP</button><label class="upload">RESTORE BACKUP<input id="importBackup" type="file" accept="application/json,.json" hidden></label></div></div>
 </section>
-<footer>PLAYER SYSTEM <span>V25 · FITNESS PROTOCOL</span></footer>
+<footer>PLAYER SYSTEM <span>V26 · FITNESS PROTOCOL</span></footer>
 </main><div id="toast" class="toast" role="status" aria-live="polite"></div><script src="script.js"></script>
 </body></html>
