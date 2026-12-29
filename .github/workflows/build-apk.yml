@@ -1,4 +1,4 @@
-name: Build AWAKEN V31 APK
+name: Build AWAKEN V32 APK
 
 on:
   workflow_dispatch:
@@ -8,7 +8,7 @@ on:
       - v25-development
       - v29-development
       - v30-development
-      - v31-development
+      - v31-development\n      - v32-voice-system
     paths:
       - "www/**"
       - "package.json"
@@ -43,7 +43,7 @@ jobs:
       - name: Install dependencies
         run: npm install
       - name: Validate application scripts
-        run: node --check www/script.js && node --check www/v28.js && node --check www/v29.js
+        run: node --check www/script.js && node --check www/v28.js && node --check www/v29.js && node --check www/v32.js
       - name: Add Android platform
         run: npx cap add android
       - name: Apply AWAKEN launcher branding and startup audio policy
@@ -86,7 +86,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AWAKEN-V31-debug-APK
+          name: AWAKEN-V32-debug-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
