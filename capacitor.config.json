@@ -1,0 +1,6 @@
+{
+  "appId": "com.kunal.playersystem",
+  "appName": "PLAYER SYSTEM",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
