@@ -1,9 +1,17 @@
 {
   "name": "player-system",
-  "version": "25.0.0",
+  "version": "27.0.0",
   "private": true,
-  "description": "PLAYER SYSTEM V25 Android app",
-  "scripts": {"android:sync":"cap sync android","android:build":"cd android && ./gradlew assembleDebug"},
-  "dependencies": {"@capacitor/android":"7.4.3","@capacitor/core":"7.4.3"},
-  "devDependencies": {"@capacitor/cli":"7.4.3"}
+  "description": "PLAYER SYSTEM V27 fitness app",
+  "scripts": {
+    "android:sync": "cap sync android",
+    "android:build": "cd android && ./gradlew assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "7.4.3",
+    "@capacitor/core": "7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "7.4.3"
+  }
 }
