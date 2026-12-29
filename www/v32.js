@@ -1,3 +1,4 @@
+// AWAKEN V32 voice command module
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
 const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
