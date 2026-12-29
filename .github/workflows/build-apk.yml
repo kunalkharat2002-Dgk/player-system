@@ -1,4 +1,4 @@
-name: Build PLAYER SYSTEM V26 APK
+name: Build PLAYER SYSTEM V27 APK
 
 on:
   workflow_dispatch:
@@ -51,7 +51,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PLAYER-SYSTEM-V26-debug-APK
+          name: PLAYER-SYSTEM-V27-debug-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
