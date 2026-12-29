@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   $('enterDungeon').textContent=d.status==='won'?'CLEARED TODAY':d.status==='active'?'DUNGEON IN PROGRESS':d.status==='lost'?'RETRY DUNGEON':'ENTER DUNGEON';
   $('playerAttack').disabled=d.status!=='active'||data.stamina<10;
   $('playerSkill').disabled=d.status!=='active'||data.mp<15;
-  $('recoverPlayer').disabled=d.status!=='won'&&d.status!=='lost';
+  $('recoverPlayer').disabled=d.status!=='won'&&d.status!=='lost';\n  $('retreatDungeon').disabled=d.status!=='active';
   $('dungeonRewards').textContent='COINS: '+data.coins+' · INVENTORY: '+(data.inventory?.length||0)+' ITEMS · DAILY CLEAR REWARD: '+(data.dungeonClearDate===today()?'CLAIMED':'AVAILABLE');
  }
  function dungeonLog(message){$('combatLog').textContent='SYSTEM: '+message}
@@ -81,7 +81,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  $('enterDungeon').addEventListener('click',enterDungeon);
  $('playerAttack').addEventListener('click',()=>playerMove(false));
  $('playerSkill').addEventListener('click',()=>playerMove(true));
- $('recoverPlayer').addEventListener('click',()=>{
+ $('retreatDungeon').addEventListener('click',()=>{data.dungeon.status='lost';data.hp=0;dungeonLog('RETREAT CONFIRMED. Recover before entering another gate.');save();render();notify('DUNGEON RETREATED')});\n $('recoverPlayer').addEventListener('click',()=>{
   const maxHp=100+data.stats.vit*5,maxMp=50+data.stats.int*3,maxStamina=100+data.stats.agi*2;
   data.hp=maxHp;data.mp=maxMp;data.stamina=maxStamina;
   if(data.dungeon.status==='lost')data.dungeon={status:'idle',enemyHp:0,enemyMax:0,enemyName:'SHADOW BEAST'};
