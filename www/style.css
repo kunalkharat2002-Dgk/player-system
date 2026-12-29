@@ -48,3 +48,12 @@ body.system-ready .app{opacity:1;transform:none}
 .system-popup>p:not(.eyebrow){color:#c5dbea;font-size:15px;line-height:1.5;margin-bottom:20px}
 .popup-footer{border-top:1px solid #245174;padding-top:14px}
 @media(max-width:420px){.awaken-logo{letter-spacing:7px}.custom-quest-bottom{grid-template-columns:1fr}.custom-quest-bottom button{width:100%}}
+
+/* V29 icon language */
+.training-icon{position:relative;overflow:hidden;animation:icon-float 3.2s ease-in-out infinite}
+.training-icon:after{content:"";position:absolute;inset:5px;border:1px solid #62dfff55;transform:rotate(45deg);animation:icon-scan 3s linear infinite}
+@keyframes icon-float{50%{transform:translateY(-3px);box-shadow:0 0 16px #20a9e955}}
+@keyframes icon-scan{to{transform:rotate(405deg)}}
+.quest-symbol{width:27px;flex:none;text-align:center;color:var(--cyan);font-size:18px;text-shadow:0 0 9px #38bfff}
+.exercise-symbol{width:27px;flex:none;text-align:center;color:var(--cyan);font-size:18px;text-shadow:0 0 8px #38bfff}
+.exercise{gap:9px}
