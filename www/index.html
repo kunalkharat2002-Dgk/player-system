@@ -1,66 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050914">
-  <title>PLAYER SYSTEM</title>
-  <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050914"><title>PLAYER SYSTEM V25</title><link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <main class="app">
-    <header class="topbar">
-      <div>
-        <p class="eyebrow">SYSTEM ONLINE</p>
-        <h1>PLAYER SYSTEM</h1>
-      </div>
-      <div class="top-controls"><span class="status">● ACTIVE</span><button id="soundToggle" type="button" aria-pressed="true">SFX: ON</button></div>
-    </header>
-
-    <section class="panel identity">
-      <div class="avatar">⚔</div>
-      <div class="identity-info">
-        <p class="eyebrow">PLAYER IDENTITY</p>
-        <h2 id="playerName">PLAYER</h2>
-        <div class="name-edit">
-          <input id="nameInput" maxlength="18" placeholder="Enter player name">
-          <button id="saveName">SAVE</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="panel level-panel">
-      <div class="level-heading">
-        <div><p class="eyebrow">CURRENT RANK</p><h2 id="rank">E-RANK</h2></div>
-        <div class="level-number">LVL <strong id="level">01</strong></div>
-      </div>
-      <div class="xp-row"><span>EXPERIENCE</span><span id="xpText">0 / 1000 XP</span></div>
-      <div class="progress-track"><div id="xpBar"></div></div>
-    </section>
-
-    <section class="panel">
-      <p class="eyebrow">PLAYER ATTRIBUTES</p>
-      <div class="attributes">
-        <div><span>STR</span><strong>10</strong></div>
-        <div><span>AGI</span><strong>10</strong></div>
-        <div><span>VIT</span><strong>10</strong></div>
-        <div><span>INT</span><strong>10</strong></div>
-      </div>
-      <p class="hint">Attributes are placeholders in this beta build.</p>
-    </section>
-
-    <section class="panel quests-panel">
-      <div class="section-heading"><div><p class="eyebrow">DAILY MISSION</p><h2>QUEST LIST</h2></div><span class="quest-count" id="questCount">0 / 4</span></div>
-      <label class="quest"><input type="checkbox" class="quest-check" value="push"><span><b>Push-up training</b><small>Complete your push-up set</small></span><em>+50 XP</em></label>
-      <label class="quest"><input type="checkbox" class="quest-check" value="sit"><span><b>Sit-up training</b><small>Strengthen your core</small></span><em>+50 XP</em></label>
-      <label class="quest"><input type="checkbox" class="quest-check" value="squat"><span><b>Squat training</b><small>Complete your squat set</small></span><em>+50 XP</em></label>
-      <label class="quest"><input type="checkbox" class="quest-check" value="cardio"><span><b>Cardio session</b><small>Get your body moving</small></span><em>+50 XP</em></label>
-      <p class="hint">Complete all four quests for a daily bonus of 200 XP.</p>
-    </section>
-
-    <footer>PLAYER SYSTEM <span>V24 BETA</span></footer>
-  </main>
-  <div class="toast" id="toast"></div>
-  <script src="script.js"></script>
-</body>
-</html>
+<main class="app">
+  <header class="topbar"><div><p class="eyebrow">SYSTEM ONLINE // V25</p><h1>PLAYER SYSTEM</h1></div><div class="top-controls"><span class="status">● ACTIVE</span><button id="soundToggle">SFX: ON</button></div></header>
+  <section class="panel identity"><div class="avatar">⚔</div><div class="identity-info"><p class="eyebrow">PLAYER IDENTITY</p><h2 id="playerName">PLAYER</h2><div class="name-edit"><input id="nameInput" maxlength="18" placeholder="Enter player name"><button id="saveName">SAVE</button></div></div><div class="rank-chip" id="rank">E-RANK</div></section>
+  <section class="panel level-panel"><div class="level-heading"><div><p class="eyebrow">PLAYER LEVEL</p><div class="level-number">LVL <strong id="level">01</strong></div></div><div class="right"><p class="eyebrow">EXPERIENCE</p><b id="xpText">0 / 1000 XP</b></div></div><div class="progress-track"><div id="xpBar"></div></div></section>
+  <section class="resource-grid"><article class="panel resource"><div><span>HP</span><b id="hpText">100 / 100</b></div><div class="meter"><i id="hpBar"></i></div></article><article class="panel resource"><div><span>MP</span><b id="mpText">50 / 50</b></div><div class="meter"><i id="mpBar"></i></div></article><article class="panel resource"><div><span>STAMINA</span><b id="staminaText">100 / 100</b></div><div class="meter"><i id="staminaBar"></i></div></article></section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">PLAYER STATUS</p><h2>ATTRIBUTES</h2></div><span class="hint">Earn XP through real actions</span></div><div class="attributes"><div><span>STR</span><strong id="str">10</strong><small>Strength</small></div><div><span>AGI</span><strong id="agi">10</strong><small>Agility</small></div><div><span>VIT</span><strong id="vit">10</strong><small>Vitality</small></div><div><span>INT</span><strong id="int">10</strong><small>Intelligence</small></div></div><p class="hint">Attributes grow from completed quests. They are no longer fixed display values.</p></section>
+  <section class="panel quests-panel"><div class="section-heading"><div><p class="eyebrow">DAILY MISSION</p><h2>QUEST LIST</h2></div><span class="quest-count" id="questCount">0 / 5</span></div><div id="questList"></div><p class="hint">Complete all daily quests to earn a 200 XP clear bonus.</p></section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">PLAYER DEVELOPMENT</p><h2>SKILLS</h2></div><span class="hint" id="skillPoints">0 SKILL POINTS</span></div><div id="skills" class="skills"></div></section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">HEALTH RECORD</p><h2>BODY STATUS</h2></div><span class="bmi-chip" id="bmi">BMI --</span></div><div class="health-inputs"><label>HEIGHT (CM)<input id="height" type="number" min="80" max="250" placeholder="e.g. 175"></label><label>WEIGHT (KG)<input id="weight" type="number" min="20" max="300" step="0.1" placeholder="e.g. 70"></label></div><button id="saveHealth">UPDATE HEALTH DATA</button><p class="hint" id="bmiNote">Enter height and weight to calculate BMI. This is a basic screening measure, not a diagnosis.</p></section>
+  <section class="panel"><div class="section-heading"><div><p class="eyebrow">VISUAL PROGRESS</p><h2>PROGRESS LOG</h2></div><span class="hint" id="photoCount">0 PHOTOS</span></div><label class="upload-button">＋ ADD PROGRESS PHOTO<input id="photoInput" type="file" accept="image/*" hidden></label><div id="gallery" class="gallery"></div><p class="hint">Photos stay on this device. Large photo collections can use significant phone storage.</p></section>
+  <section class="panel storage-panel"><div><p class="eyebrow">LOCAL DATA</p><h2>STORAGE USAGE</h2></div><strong id="storageUsage">0 KB</strong></section>
+  <footer>PLAYER SYSTEM <span>V25 DEVELOPMENT BUILD</span></footer>
+</main><div class="toast" id="toast" role="status"></div><script src="script.js"></script>
+</body></html>
