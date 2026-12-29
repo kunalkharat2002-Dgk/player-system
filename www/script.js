@@ -1,118 +1,30 @@
-document.addEventListener('DOMContentLoaded', () => {
-  const KEY = 'playerSystemV24';
-  const today = () => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  };
-  const fresh = () => ({name:'PLAYER', xp:0, completed:[], date:today(), bonusDate:''});
-  let data;
-  try { data = JSON.parse(localStorage.getItem(KEY)) || fresh(); } catch { data = fresh(); }
-  if (data.date !== today()) {
-    data.completed = [];
-    data.date = today();
-  }
-  const $ = id => document.getElementById(id);
-  const checks = [...document.querySelectorAll('.quest-check')];
-  let toastTimer;
-  const SOUND_KEY = 'playerSystemSfx';
-  let soundEnabled = localStorage.getItem(SOUND_KEY) !== 'off';
-  let audioContext;
-
-  function playSound(type){
-    if (!soundEnabled) return;
-    try {
-      const AudioCtx = window.AudioContext || window.webkitAudioContext;
-      if (!AudioCtx) return;
-      audioContext = audioContext || new AudioCtx();
-      if (audioContext.state === 'suspended') audioContext.resume();
-      const patterns = {
-        quest: [[660,0],[880,0.11]],
-        bonus: [[523,0],[659,0.12],[784,0.24],[1047,0.36]],
-        level: [[440,0],[587,0.12],[784,0.24],[988,0.36],[1175,0.48]],
-        update: [[740,0],[988,0.12]],
-        toggle: [[600,0]]
-      };
-      (patterns[type] || patterns.quest).forEach(([frequency, delay]) => {
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-        const start = audioContext.currentTime + delay;
-        oscillator.type = 'sine';
-        oscillator.frequency.setValueAtTime(frequency, start);
-        gain.gain.setValueAtTime(0.0001, start);
-        gain.gain.exponentialRampToValueAtTime(0.12, start + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.16);
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-        oscillator.start(start);
-        oscillator.stop(start + 0.18);
-      });
-    } catch (error) { /* Optional audio: the app remains usable silently. */ }
-  }
-
-  const soundToggle = $('soundToggle');
-  function renderSoundToggle(){
-    soundToggle.textContent = soundEnabled ? 'SFX: ON' : 'SFX: OFF';
-    soundToggle.setAttribute('aria-pressed', String(soundEnabled));
-  }
-  soundToggle.addEventListener('click', () => {
-    soundEnabled = !soundEnabled;
-    localStorage.setItem(SOUND_KEY, soundEnabled ? 'on' : 'off');
-    renderSoundToggle();
-    if (soundEnabled) playSound('toggle');
-    notify(soundEnabled ? 'SYSTEM SOUNDS ENABLED' : 'SYSTEM SOUNDS MUTED');
-  });
-  renderSoundToggle();
-
-  function save(){ localStorage.setItem(KEY, JSON.stringify(data)); }
-  function notify(message){
-    $('toast').textContent = message;
-    $('toast').classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => $('toast').classList.remove('show'), 2200);
-  }
-  function render(){
-    $('playerName').textContent = data.name || 'PLAYER';
-    $('nameInput').value = data.name || '';
-    const level = Math.floor(data.xp / 1000) + 1;
-    const within = data.xp % 1000;
-    $('level').textContent = String(level).padStart(2,'0');
-    $('rank').textContent = level >= 10 ? 'S-RANK' : level >= 5 ? 'C-RANK' : 'E-RANK';
-    $('xpText').textContent = `${within} / 1000 XP`;
-    $('xpBar').style.width = `${within / 10}%`;
-    $('questCount').textContent = `${data.completed.length} / 4`;
-    checks.forEach(check => {
-      check.checked = data.completed.includes(check.value);
-      check.closest('.quest').classList.toggle('done', check.checked);
-    });
-  }
-  $('saveName').addEventListener('click', () => {
-    const name = $('nameInput').value.trim();
-    if (!name) return notify('Enter a player name first.');
-    data.name = name;
-    save(); render(); notify('Player identity updated.'); playSound('update');
-  });
-  checks.forEach(check => check.addEventListener('change', () => {
-    const before = Math.floor(data.xp / 1000);
-    if (check.checked && !data.completed.includes(check.value)) {
-      data.completed.push(check.value);
-      data.xp += 50;
-      notify('+50 XP QUEST COMPLETE');
-      playSound('quest');
-    } else if (!check.checked && data.completed.includes(check.value)) {
-      data.completed = data.completed.filter(x => x !== check.value);
-      data.xp = Math.max(0, data.xp - 50);
-      if (data.bonusDate === today()) data.bonusDate = '';
-      notify('Quest unchecked. 50 XP removed.');
-    }
-    if (data.completed.length === 4 && data.bonusDate !== today()) {
-      data.xp += 200;
-      data.bonusDate = today();
-      notify('DAILY MISSION COMPLETE: +200 BONUS XP');
-      playSound('bonus');
-    }
-    if (Math.floor(data.xp / 1000) > before) { notify('LEVEL UP! NEW LEVEL UNLOCKED'); playSound('level'); }
-    save(); render();
-  }));
-  save();
-  render();
+document.addEventListener('DOMContentLoaded',()=>{
+ const KEY='playerSystemV25', SOUND='playerSystemSfx';
+ const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const quests=[{id:'push',name:'Push-up training',detail:'Complete 20 push-ups',xp:50,stat:'str'},{id:'sit',name:'Core training',detail:'Complete 20 sit-ups',xp:50,stat:'str'},{id:'squat',name:'Squat training',detail:'Complete 20 squats',xp:50,stat:'vit'},{id:'cardio',name:'Cardio session',detail:'Walk or run for 15 minutes',xp:75,stat:'agi'},{id:'learn',name:'Mind training',detail:'Learn something for 15 minutes',xp:50,stat:'int'}];
+ const fresh=()=>({name:'PLAYER',xp:0,completed:[],date:today(),bonusDate:'',stats:{str:10,agi:10,vit:10,int:10},skillPoints:0,skills:[],height:'',weight:'',photos:[]});
+ let data;try{data=JSON.parse(localStorage.getItem(KEY))||fresh()}catch{data=fresh()}
+ data={...fresh(),...data,stats:{...fresh().stats,...(data?.stats||{})},photos:Array.isArray(data?.photos)?data.photos:[]};
+ if(data.date!==today()){data.completed=[];data.date=today()}
+ const $=id=>document.getElementById(id);let toastTimer,audio;
+ let sound=localStorage.getItem(SOUND)!=='off';
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){notify('Storage full. Remove some progress photos.')}renderStorage()}
+ function notify(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2300)}
+ function beep(kind='tap'){if(!sound)return;try{const C=window.AudioContext||window.webkitAudioContext;if(!C)return;audio=audio||new C();if(audio.state==='suspended')audio.resume();const notes=kind==='level'?[523,659,784,1047]:kind==='clear'?[440,554,659,880]:[660,880];notes.forEach((n,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.11;o.type='sine';o.frequency.setValueAtTime(n,t);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.1,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.18)})}catch(e){}}
+ function renderSound(){$('soundToggle').textContent='SFX: '+(sound?'ON':'OFF');$('soundToggle').setAttribute('aria-pressed',String(sound))}
+ $('soundToggle').addEventListener('click',()=>{sound=!sound;localStorage.setItem(SOUND,sound?'on':'off');renderSound();beep();notify(sound?'SYSTEM SOUNDS ENABLED':'SYSTEM SOUNDS MUTED')});renderSound();
+ function level(){return Math.floor(data.xp/1000)+1}
+ function renderQuests(){$('questList').innerHTML=quests.map(q=>'<label class="quest '+(data.completed.includes(q.id)?'done':'')+'"><input type="checkbox" data-quest="'+q.id+'" '+(data.completed.includes(q.id)?'checked':'')+'><span><b>'+q.name+'</b><small>'+q.detail+'</small></span><em>+'+q.xp+' XP</em></label>').join('');$('questCount').textContent=data.completed.length+' / '+quests.length}
+ function renderSkills(){const list=[{id:'focus',name:'FOCUS MODE',desc:'Unlock at level 2 · +1 INT',at:2,stat:'int'},{id:'iron',name:'IRON BODY',desc:'Unlock at level 3 · +1 VIT',at:3,stat:'vit'},{id:'swift',name:'QUICK STEP',desc:'Unlock at level 4 · +1 AGI',at:4,stat:'agi'}];$('skills').innerHTML=list.map(s=>{const owned=data.skills.includes(s.id),ready=level()>=s.at;return '<div class="skill"><div><b>'+s.name+'</b><small>'+s.desc+'</small></div><button data-skill="'+s.id+'" '+(!ready||owned||data.skillPoints<1?'disabled':'')+'>'+(owned?'UNLOCKED':ready?'UNLOCK · 1 SP':'LOCKED')+'</button></div>'}).join('');$('skillPoints').textContent=data.skillPoints+' SKILL POINTS'}
+ function renderHealth(){$('height').value=data.height||'';$('weight').value=data.weight||'';if(data.height>0&&data.weight>0){const bmi=data.weight/((data.height/100)**2);$('bmi').textContent='BMI '+bmi.toFixed(1);$('bmiNote').textContent=bmi<18.5?'Below 18.5 · BMI screening range':bmi<25?'18.5–24.9 · BMI screening range':bmi<30?'25–29.9 · BMI screening range':'30+ · BMI screening range'}else{$('bmi').textContent='BMI --';$('bmiNote').textContent='Enter height and weight to calculate BMI. This is a basic screening measure, not a diagnosis.'}}
+ function renderGallery(){$('photoCount').textContent=data.photos.length+' PHOTOS';$('gallery').innerHTML=data.photos.map((p,i)=>'<figure><img src="'+p.data+'" alt="Progress photo '+(i+1)+'"><figcaption>'+p.date+' <button data-delete-photo="'+i+'" aria-label="Delete photo">×</button></figcaption></figure>').join('')}
+ function renderStorage(){let bytes=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);bytes+=(k.length+localStorage.getItem(k).length)*2}}catch(e){}$('storageUsage').textContent=bytes<1024?bytes+' B':(bytes/1024).toFixed(1)+' KB'}
+ function render(){const lv=level(),xp=data.xp%1000;$('playerName').textContent=data.name||'PLAYER';$('nameInput').value=data.name||'';$('level').textContent=String(lv).padStart(2,'0');$('rank').textContent=lv>=10?'S-RANK':lv>=5?'C-RANK':'E-RANK';$('xpText').textContent=xp+' / 1000 XP';$('xpBar').style.width=(xp/10)+'%';['hp','mp','stamina'].forEach(k=>{const val=k==='mp'?Math.min(50+lv*2,100):100;$(''+k+'Text').textContent=val+' / '+val;$(''+k+'Bar').style.width='100%'});Object.keys(data.stats).forEach(k=>$(k).textContent=data.stats[k]);renderQuests();renderSkills();renderHealth();renderGallery();renderStorage()}
+ $('saveName').addEventListener('click',()=>{const n=$('nameInput').value.trim();if(!n)return notify('Enter a player name first.');data.name=n;save();render();notify('PLAYER IDENTITY UPDATED');beep()});
+ $('questList').addEventListener('change',e=>{const id=e.target.dataset.quest;if(!id)return;const q=quests.find(x=>x.id===id),before=level();if(e.target.checked&&!data.completed.includes(id)){data.completed.push(id);data.xp+=q.xp;data.stats[q.stat]++;notify('QUEST CLEAR · +'+q.xp+' XP');beep('quest')}else if(!e.target.checked&&data.completed.includes(id)){data.completed=data.completed.filter(x=>x!==id);data.xp=Math.max(0,data.xp-q.xp);data.stats[q.stat]=Math.max(10,data.stats[q.stat]-1);if(data.bonusDate===today()){data.xp=Math.max(0,data.xp-200);data.bonusDate=''}notify('QUEST REVERSED · XP REMOVED')}if(data.completed.length===quests.length&&data.bonusDate!==today()){data.xp+=200;data.bonusDate=today();data.skillPoints++;notify('DAILY CLEAR · +200 XP · +1 SP');beep('clear')}if(level()>before){data.skillPoints++;notify('LEVEL UP · SKILL POINT EARNED');beep('level')}save();render()});
+ $('skills').addEventListener('click',e=>{const id=e.target.dataset.skill;if(!id||data.skills.includes(id)||data.skillPoints<1)return;const map={focus:'int',iron:'vit',swift:'agi'},req={focus:2,iron:3,swift:4};if(level()<req[id])return;data.skills.push(id);data.skillPoints--;data.stats[map[id]]++;save();render();notify('SKILL ACQUIRED · '+id.toUpperCase());beep('level')});
+ $('saveHealth').addEventListener('click',()=>{const h=Number($('height').value),w=Number($('weight').value);if(h<80||h>250||w<20||w>300)return notify('Enter valid height and weight.');data.height=h;data.weight=w;save();render();notify('HEALTH DATA UPDATED')});
+ $('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return notify('Choose an image file.');if(f.size>2*1024*1024)return notify('Photo must be 2 MB or smaller.');const reader=new FileReader();reader.onload=()=>{data.photos.unshift({data:reader.result,date:today()});save();render();notify('PROGRESS PHOTO SAVED LOCALLY')};reader.readAsDataURL(f);e.target.value=''});
+ $('gallery').addEventListener('click',e=>{const i=e.target.dataset.deletePhoto;if(i===undefined)return;data.photos.splice(Number(i),1);save();render();notify('PHOTO DELETED')});
+ save();render();
 });
