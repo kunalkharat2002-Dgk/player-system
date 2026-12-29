@@ -8,7 +8,8 @@ on:
       - v25-development
       - v29-development
       - v30-development
-      - v31-development\n      - v32-voice-system
+      - v31-development
+      - v32-voice-system
     paths:
       - "www/**"
       - "package.json"
