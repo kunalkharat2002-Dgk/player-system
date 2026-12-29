@@ -1,8 +1,8 @@
 {
   "name": "player-system",
-  "version": "28.0.0",
+  "version": "29.0.0",
   "private": true,
-  "description": "PLAYER SYSTEM V28 fitness app",
+  "description": "PLAYER SYSTEM V29 AWAKEN fitness app",
   "scripts": {
     "android:sync": "cap sync android",
     "android:build": "cd android && ./gradlew assembleDebug"
@@ -14,4 +14,4 @@
   "devDependencies": {
     "@capacitor/cli": "7.4.3"
   }
-}
+}\n
