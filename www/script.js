@@ -92,7 +92,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  function enemyTurn(){
   const base=8+level()*2;
   const armor=Math.floor(data.stats.vit/3)+(data.skills.includes('iron')?5:0);
-  const armorGear=gearById(data.equipment?.armor);\n  const damage=Math.max(3,base-armor-(armorGear?.value||0));
+  const armorGear=gearById(data.equipment?.armor);
+  const damage=Math.max(3,base-armor-(armorGear?.value||0));
   data.hp=Math.max(0,data.hp-damage);
   dungeonLog('Enemy counterattacks for '+damage+' damage. PLAYER HP: '+data.hp+'.');
   if(data.hp<=0){data.dungeon.status='lost';dungeonLog('PLAYER DEFEATED. Recover before retrying.');notify('DUNGEON FAILED');}
