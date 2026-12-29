@@ -12,3 +12,18 @@ footer{text-align:center;color:#5d7d99;font:10px 'Share Tech Mono',monospace;let
 @media(max-width:500px){body{padding:12px}.panel{padding:14px}.resource-grid{gap:6px}.resource{padding:9px}.resource b{font-size:9px}.identity{gap:9px}.avatar{width:48px;height:48px}.attributes{gap:5px}.attributes div{padding:8px 3px}.gallery img{height:95px}.skill{align-items:flex-start;flex-direction:column}}
 
 .dungeon-enemy{display:flex;align-items:center;gap:14px;margin:16px 0;padding:13px;background:#071321;border:1px solid #713d66}.enemy-icon{width:54px;height:54px;display:grid;place-items:center;background:#251326;border:1px solid #b45b9b;color:#ff9cda;font-size:30px}.enemy-info{flex:1;min-width:0}.enemy-info b,.enemy-info small{display:block}.enemy-info b{letter-spacing:1px}.enemy-info small{font:10px 'Share Tech Mono',monospace;color:#ff9cda;margin-top:4px}.enemy-info .meter{border-color:#713d66}.enemy-info .meter i{background:linear-gradient(90deg,#a52b62,#ff9acb);box-shadow:0 0 10px #ff4c9b}.combat-log{min-height:48px;padding:11px;background:#030a13;border-left:2px solid var(--blue);font:11px 'Share Tech Mono',monospace;color:var(--cyan);line-height:1.6}.dungeon-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.dungeon-actions button:disabled{opacity:.3}.dungeon-rewards{margin-top:12px;color:var(--muted);font:10px 'Share Tech Mono',monospace;letter-spacing:.5px}
+
+.inventory-divider{display:flex;justify-content:space-between;gap:10px;margin:17px 0 8px;padding-bottom:6px;border-bottom:1px solid #245174;color:var(--blue);font:10px 'Share Tech Mono',monospace;letter-spacing:1px}
+.equipment-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-top:14px}
+.equipment-slot{display:flex;flex-direction:column;gap:4px;padding:10px;background:#071321;border:1px solid #245174;min-width:0}
+.equipment-slot small{font:10px 'Share Tech Mono',monospace;color:var(--muted)}
+.equipment-slot b{font-size:15px;letter-spacing:.5px}
+.equipment-slot em{font:10px 'Share Tech Mono',monospace;color:var(--green);font-style:normal}
+.inventory-list{display:grid;gap:7px}
+.inventory-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;background:#071321;border:1px solid #173a58}
+.inventory-item>div{min-width:0}
+.inventory-item b,.inventory-item small{display:block}
+.inventory-item b{font-size:14px;letter-spacing:.5px}
+.inventory-item small{font-size:10px;color:var(--muted);margin-top:2px}
+.inventory-item>span{font:10px 'Share Tech Mono',monospace;color:var(--green)}
+.empty-inventory{padding:12px;color:var(--muted);font:10px 'Share Tech Mono',monospace}
