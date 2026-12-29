@@ -5,7 +5,8 @@ on:
   push:
     branches:
       - main
-      - v25-development\n      - v29-development
+      - v25-development
+      - v29-development
     paths:
       - "www/**"
       - "package.json"
