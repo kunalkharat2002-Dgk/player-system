@@ -1,8 +1,8 @@
 {
   "name": "awaken",
-  "version": "33.0.0",
+  "version": "35.0.0",
   "private": true,
-  "description": "AWAKEN V33 foundation stabilization and complete device backup",
+  "description": "AWAKEN V35 player status and attribute progression",
   "scripts": {
     "android:sync": "cap sync android",
     "android:build": "cd android && ./gradlew assembleDebug"
